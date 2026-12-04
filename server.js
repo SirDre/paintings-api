@@ -16,7 +16,9 @@ const app = express();
 
 /* --- our own modules --- */
 const dataProvider = require('./scripts/data_provider.js'); 
-const artistsRouter = require('./scripts/artists_router.js');
+const artistsRouter = require('./scripts/artists.js');
+const paintingsRouter = require('./scripts/paintings.js');
+const galleriesRouter = require('./scripts/galleries.js');
 
 
 /* --- static resources --- */
@@ -25,14 +27,25 @@ app.use('/static', express.static(path.join(__dirname, 'public')));
 
 /* --- API routes --- */
 artistsRouter.handleAll(dataProvider, app);
+paintingsRouter.handleAll(dataProvider, app);
+galleriesRouter.handleAll(dataProvider, app);
 
 /* --- api in a browser --- */
 app.get('/api', (req, resp) => {
     resp.json({
         message: 'Paintings API',
         routes: [
+            '/api/paintings',
+            '/api/painting/:id',
+            '/api/painting/gallery/:id',
+            '/api/painting/artist/:id',
+            '/api/painting/year/:min/:max',
+            '/api/painting/title/:text',
+            '/api/artists',
             '/api/artists/:country',
-            '/api/artists/year/:min/:max/:country'
+            '/api/artists/year/:min/:max/:country',
+            '/api/galleries',
+            '/api/galleries/:country'
         ]
     });
 });
