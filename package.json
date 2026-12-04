@@ -1,0 +1,19 @@
+{
+  "name": "paintings-api",
+  "version": "1.0.0",
+  "description": "A JSON web service that serves paintings, artists and galleries data.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SirDre/paintings-api.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SirDre/paintings-api/issues"
+  },
+  "homepage": "https://github.com/SirDre/paintings-api#readme"
+}
