@@ -11,17 +11,41 @@
  */
 
 const express = require('express');
+const path = require('path');
 const app = express();
 
-const data = [{id:1,name:"Protrait"},{id:1,name:"Landscape"}];
- 
-app.get('/', (req,resp) => {resp.json(data)});
+/* --- our own modules --- */
+const dataProvider = require('./scripts/data_provider.js'); 
+const artistsRouter = require('./scripts/artists_router.js');
 
-let port = 8080;
-app.listen(port, () => {
-    console.log("Server running at port= "+ port);
-});
 
-const path = require('path');
+/* --- static resources --- */
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/static', express.static(path.join(__dirname, 'public')));
 
+/* --- API routes --- */
+artistsRouter.handleAll(dataProvider, app);
+
+/* --- api in a browser --- */
+app.get('/api', (req, resp) => {
+    resp.json({
+        message: 'Paintings API',
+        routes: [
+            '/api/artists/:country',
+            '/api/artists/year/:min/:max/:country'
+        ]
+    });
+});
+
+/* --- 404 --- */
+app.use((req, resp) => {
+    resp.status(404).json(`Unable to find the requested resource: ${req.originalUrl}`);
+});
+
+/* --- start the server --- */
+const port = process.env.PORT || 8080;
+
+/* --- start listening --- */
+app.listen(port, () => {
+    console.log(`Server running at port= ${port}`);
+});

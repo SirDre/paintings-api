@@ -12,8 +12,7 @@
 const path = require('path');
 const fs = require('fs');
 
-// Build an absolute path so the app works no matter what the current
-// working directory is (important on hosts such as render.com).
+// Path to the folder containing the JSON data files.
 const folder = path.join(__dirname, '..', 'data');
 
 /**
