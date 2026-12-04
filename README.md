@@ -7,8 +7,14 @@ All searching and filtering is done with standard JavaScript array functions
 
 Built following the provider-module / router-module pattern 
 
+## Table of contents
 
-## 2. Project structure
+1. [Project structure](#1-project-structure)
+2. [Running it locally](#2-running-it-locally)
+3. [API routes and example requests](#3-api-routes-and-example-requests)
+
+
+## 1. Project structure
 
 ```
 paintings-api/
@@ -27,3 +33,14 @@ paintings-api/
 |-- public/
     |-- index.html                 tests: clickable test page for every route
 ```
+
+## 2. Running it locally
+
+```bash
+npm install     # installs express
+npm start       # or: node server.js
+```
+
+## 3. API routes and example requests
+
+Replace `http://localhost:8080` with your live HOST URL.
