@@ -14,7 +14,7 @@ Built following the provider-module / router-module pattern
 3. [API routes and example requests](#3-api-routes-and-example-requests)
 
 
-## 1. Project structure
+## 2. Project structure
 
 ```
 paintings-api/
@@ -43,4 +43,13 @@ npm start       # or: node server.js
 
 ## 3. API routes and example requests
 
-Replace `http://localhost:8080` with your live HOST URL.
+- localhost [paintings-api:8080](http://localhost:8080) 
+- livehost [paintings-api.onrender](https://paintings-api.onrender.com)
+
+### Artists
+
+| Route | Description | Example |
+|---|---|---|
+| `/api/artists` | All artists | [/api/artists](https://paintings-api.onrender.com/api/artists) |
+| `/api/artists/:country` | Artists from a country, case insensitive | [/api/artists/france](https://paintings-api.onrender.com/api/artists/france) |
+| `/api/artists/year/:min/:max/:country` | Artists from a country born between the two years, case insensitive | [/api/artists/year/1800/1900/italy](https://paintings-api.onrender.com/api/artists/year/1800/1900/italy) |
