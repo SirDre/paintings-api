@@ -53,7 +53,7 @@ npm start       # or: node server.js
 |---|---|---|
 | `/api/artists` | All artists | [/api/artists](https://paintings-api.onrender.com/api/artists) |
 | `/api/artists/:country` | Artists from a country, case insensitive | [/api/artists/france](https://paintings-api.onrender.com/api/artists/france) |
-| `/api/artists/year/:min/:max/:country` | Artists from a country born between the two years, case insensitive | [/api/artists/year/1800/1900/italy](https://paintings-api.onrender.com/api/artists/year/1800/1900/italy) |
+| `/api/artists/year/:country/:min/:max` | Artists from a country born between the two years, case insensitive | [/api/artists/year/italy/1800/1900](https://paintings-api.onrender.com/api/artists/year/italy/1800/1900) |
 
 
 

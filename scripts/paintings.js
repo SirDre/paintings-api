@@ -13,14 +13,11 @@
 
 const {
     jsonMessage, 
-    showResults
+    showResults,
+    sortByYear,
+    sortByTitle
 } = require('../helpers.js');
 
-// Returns a NEW array sorted by year (the provider's array is never mutated).
-const sortByYear = (paintings) => paintings.slice().sort((a, b) => a.yearOfWork - b.yearOfWork);
-
-// Returns a NEW array sorted alphabetically by title.
-const sortByTitle = (paintings) => paintings.slice().sort((a, b) => a.title.localeCompare(b.title));
 
 /**
  * GET /api/paintings
@@ -40,7 +37,11 @@ const handlePaintingsByGallery = (provider, app) => {
     app.get('/api/painting/gallery/:id', (req, resp) => {
         
         const galleryId = Number(req.params.id);
- 
+
+        // Validate the gallery ID before proceeding
+        if (Number.isNaN(galleryId)) {
+            return resp.status(400).json(jsonMessage(`'${req.params.id}' is not a valid gallery id`));
+        }
         // Filter paintings by gallery id
         const matches = provider.getPaintings().filter(painting => painting.gallery.galleryID === galleryId);
         
@@ -56,7 +57,12 @@ const handlePaintingsByGallery = (provider, app) => {
 const handlePaintingsByArtist = (provider, app) => {
     app.get('/api/painting/artist/:id', (req, resp) => {
         const artistId = Number(req.params.id);
- 
+
+        // Validate the artist ID before proceeding
+        if (Number.isNaN(artistId)) {
+            return resp.status(400).json(jsonMessage(`'${req.params.id}' is not a valid artist id`));
+        }
+
         // Filter paintings by artist id
         const matches = provider.getPaintings().filter(painting => painting.artist.artistID === artistId);
         
@@ -71,11 +77,22 @@ const handlePaintingsByArtist = (provider, app) => {
  */
 const handlePaintingsByYear = (provider, app) => {
     app.get('/api/painting/year/:min/:max', (req, resp) => {
-        const range = [];
 
-        range.min = Number(req.params.min);
-        range.max = Number(req.params.max);
- 
+        // Extract and validate the year range from the request parameters
+        const range = {
+            min: Number(req.params.min),
+            max: Number(req.params.max),
+            valid: !isNaN(Number(req.params.min))
+                && !isNaN(Number(req.params.max))
+                && Number(req.params.min) <= Number(req.params.max),
+            error: 'Invalid year range'
+        };
+
+        // Validate the year range before proceeding
+        if (!range.valid) {
+            return resp.status(400).json(jsonMessage(range.error));
+        }
+
         // Filter paintings by year range
         const matches = provider.getPaintings().filter(painting => painting.yearOfWork >= range.min && painting.yearOfWork <= range.max);
         
@@ -107,7 +124,12 @@ const handlePaintingsByTitle = (provider, app) => {
 const handleSinglePainting = (provider, app) => {
     app.get('/api/painting/:id', (req, resp) => {
         const paintingId = Number(req.params.id);
- 
+
+        // Validate the painting ID before proceeding
+        if (Number.isNaN(paintingId)) {
+            return resp.status(400).json(jsonMessage(`'${req.params.id}' is not a valid painting id`));
+        }
+
         // Filter paintings by painting ID
         const matches = provider.getPaintings().filter(painting => painting.paintingID === paintingId);
         

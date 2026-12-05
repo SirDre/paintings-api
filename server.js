@@ -43,7 +43,7 @@ app.get('/api', (req, resp) => {
             '/api/painting/title/:text',
             '/api/artists',
             '/api/artists/:country',
-            '/api/artists/year/:min/:max/:country',
+            '/api/artists/year/:country/:min/:max',
             '/api/galleries',
             '/api/galleries/:country'
         ]

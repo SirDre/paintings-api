@@ -13,7 +13,8 @@
  */
 
 const {
-    showResults
+    showResults,
+    jsonMessage
 } = require('../helpers.js');
 
 /**
@@ -26,18 +27,33 @@ const handleAllArtists = (provider, app) => {
 };
 
 /**
- * GET /api/artists/year/:min/:max/:country
+ * GET /api/artists/year/:country/:min/:max
  */
 const handleArtistsByYearAndCountry = (provider, app) => {
-    app.get('/api/artists/year/:min/:max/:country', (req, resp) => {
- 
+    app.get('/api/artists/year/:country/:min/:max', (req, resp) => {
         const country = req.params.country;
+
+        // Extract and validate the year range from the request parameters
+        const range = {
+            min: Number(req.params.min),
+            max: Number(req.params.max),
+            valid: !isNaN(Number(req.params.min))
+                && !isNaN(Number(req.params.max))
+                && Number(req.params.min) <= Number(req.params.max),
+            error: 'Invalid year range'
+        };
+
+        // Validate the year range before proceeding
+        if (!range.valid) {
+            return resp.status(400).json(jsonMessage(range.error));
+        }
 
         // Filter artists by birth year and country
         const matches = provider.getArtists().filter(artist => {
             const birthYear = Number(artist.YearOfBirth);
-            return birthYear >= Number(req.params.min) && birthYear <= Number(req.params.max) && artist.Nationality.toLowerCase() === country.toLowerCase();
-
+            return artist.Nationality.toLowerCase() === country.toLowerCase()
+                && birthYear >= range.min
+                && birthYear <= range.max;
         });
 
         // Show the results of the filtering operation
