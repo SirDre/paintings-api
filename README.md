@@ -7,6 +7,12 @@ All searching and filtering is done with standard JavaScript array functions
 
 Built following the provider-module / router-module pattern 
 
+![Node.js](https://img.shields.io/badge/Node.js-24.18.0-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5.3.0-000000?logo=express&logoColor=white)
+![Render](https://img.shields.io/badge/Deploy%20on-Render-46E3B7?logo=render&logoColor=black)
+
+
+
 ## Table of contents
 
 1. [Project structure](#1-project-structure)
@@ -58,10 +64,7 @@ npm start       # or: node server.js
 
 
 
-## 4. Marking Guide Live API
-
-Your URL appears at the top of the service page. Open it and work through the test page,
-or hit the routes directly:
+## 4. API Requests
 
 - https://paintings-api.onrender.com/
 - https://paintings-api.onrender.com/api/paintings
