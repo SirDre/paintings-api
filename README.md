@@ -17,8 +17,7 @@ Built following the provider-module / router-module pattern
 
 1. [Project structure](#1-project-structure)
 2. [Running it locally](#2-running-it-locally)
-3. [API routes and example requests](#3-api-routes-and-example-requests)
-4. [Marking Guide Live API](#4-marking-guide-live-api)
+3. [API routes and example requests](#3-api-routes-and-example-requests) 
 
 
 ## 2. Project structure
@@ -50,22 +49,11 @@ npm start       # or: node server.js
 
 ## 3. API routes and example requests
 
+### API URLs
 - localhost [paintings-api:8080](http://localhost:8080) 
 - livehost [paintings-api.onrender](https://paintings-api.onrender.com)
 
-### Artists
-
-| Route | Description | Example |
-|---|---|---|
-| `/api/artists` | All artists | [/api/artists](https://paintings-api.onrender.com/api/artists) |
-| `/api/artists/:country` | Artists from a country, case insensitive | [/api/artists/france](https://paintings-api.onrender.com/api/artists/france) |
-| `/api/artists/year/:country/:min/:max` | Artists from a country born between the two years, case insensitive | [/api/artists/year/italy/1800/1900](https://paintings-api.onrender.com/api/artists/year/italy/1800/1900) |
-
-
-
-
-## 4. API Requests
-
+### Marking Guide Live API
 - https://paintings-api.onrender.com/
 - https://paintings-api.onrender.com/api/paintings
 - https://paintings-api.onrender.com/api/painting/433
