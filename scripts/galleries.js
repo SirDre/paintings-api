@@ -12,11 +12,10 @@
  * (filter, includes, sort, map) rather than with loops.
  */
 const { 
+    sortByName,
     showResults 
 } = require('../helpers.js');
 
-// Returns a NEW array sorted alphabetically by gallery name.
-const sortByName = (galleries) => galleries.slice().sort((a, b) => a.GalleryName.localeCompare(b.GalleryName));
 
 /**
  * GET /api/galleries
