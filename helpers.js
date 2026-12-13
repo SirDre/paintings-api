@@ -44,5 +44,6 @@ module.exports = {
     jsonMessage,
     showResults,
     sortByYear,
-    sortByTitle
+    sortByTitle,
+    sortByName
 };
