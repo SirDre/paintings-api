@@ -5,6 +5,7 @@
  *    - Small helpers shared by all of the router modules.
  */
 
+
 // Returns a NEW array sorted by year.
 const sortByYear = (paintings) => paintings.slice().sort((a, b) => a.yearOfWork - b.yearOfWork);
 
@@ -14,6 +15,13 @@ const sortByTitle = (paintings) => paintings.slice().sort((a, b) => {
     if (a.title.toLowerCase() > b.title.toLowerCase()) return 1;
     return 0;
 });
+
+// Returns a NEW array sorted alphabetically by gallery name.
+const sortByName = (galleries) => galleries.slice().sort((a, b) => {
+    if (a.GalleryName.toLowerCase() < b.GalleryName.toLowerCase()) return -1;
+    if (a.GalleryName.toLowerCase() > b.GalleryName.toLowerCase()) return 1;
+    return 0;
+}};
 
 // Wraps a plain string in an object (never raw text or HTML).
 const jsonMessage = (msg) => {
